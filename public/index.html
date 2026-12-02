@@ -1,0 +1,269 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure App Service Demo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f3f5f9;
+            color: #242424;
+        }
+
+        header {
+            background: #0078d4;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 23px;
+                font-weight: 600;
+            }
+
+            header span {
+                font-size: 14px;
+                opacity: 0.9;
+            }
+
+        main {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+            .welcome h2 {
+                font-size: 30px;
+                margin-bottom: 10px;
+            }
+
+            .welcome p {
+                color: #666;
+                font-size: 16px;
+            }
+
+        .status, .card, .section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px #0000000d;
+            margin-bottom: 22px;
+        }
+
+            .status h3, .section h3 {
+                margin-top: 0;
+            }
+
+        .badge {
+            display: inline-block;
+            background: #dff6dd;
+            color: #107c10;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            margin-bottom: 0;
+        }
+
+            .card h3 {
+                margin-top: 0;
+                color: #555;
+                font-size: 15px;
+            }
+
+            .card p {
+                font-size: 21px;
+                font-weight: 600;
+                margin-bottom: 0;
+            }
+
+        .section p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .slot {
+            border-left: 4px solid #0078d4;
+            background: #f3f5f9;
+            padding: 13px 17px;
+            margin-top: 12px;
+            border-radius: 4px;
+        }
+
+            .slot strong {
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            .slot span {
+                color: #666;
+                font-size: 14px;
+            }
+
+        .deployment-status {
+            display: inline-block;
+            background: #e5f1fb;
+            color: #005a9e;
+            padding: 6px 11px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 30px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            .welcome h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Microsoft Azure</h1>
+        <span>App Service Demonstration</span>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Azure App Service</h2>
+            <p>
+                Демонстрационное веб-приложение для изучения
+                облачного хостинга и возможностей Azure.
+            </p>
+        </section>
+
+        <section class="status">
+            <h3>Состояние приложения</h3>
+            <span class="badge">● Running</span>
+            <p>
+                Веб-сервер успешно запущен и готов принимать запросы.
+            </p>
+        </section>
+
+        <section class="grid">
+
+            <div class="card">
+                <h3>Runtime Stack</h3>
+                <p>Node.js</p>
+            </div>
+
+            <div class="card">
+                <h3>Service Plan</h3>
+                <p>Free F1</p>
+            </div>
+
+            <div class="card">
+                <h3>Operating System</h3>
+                <p>Windows</p>
+            </div>
+
+            <div class="card">
+                <h3>Environment</h3>
+                <p>Local</p>
+            </div>
+
+        </section>
+
+        <section class="section">
+            <h3>Deployment Slots</h3>
+            <p>
+                Слоты развёртывания позволяют использовать отдельные
+                среды для тестирования приложения перед публикацией.
+            </p>
+
+            <div class="slot">
+                <strong>Production</strong>
+                <span>Основная среда приложения</span>
+            </div>
+
+            <div class="slot">
+                <strong>Staging</strong>
+                <span>Тестовая среда для проверки обновлений</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3>Deployment Center</h3>
+            <p>
+                Центр развёртывания Azure App Service предназначен
+                для настройки публикации приложения из исходного
+                кода или репозитория.
+            </p>
+
+            <span class="deployment-status">
+                Local demonstration
+            </span>
+        </section>
+
+    </main>
+
+    <footer>
+        Учебный проект | Практика № 3
+    </footer>
+
+    <script>
+        async function updateStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+
+                document.querySelector('.badge').textContent =
+                    '● ' + data.status;
+
+                document.querySelector('.status p').textContent =
+                    'Веб-сервер успешно запущен. Среда: ' +
+                    data.environment + '.';
+
+            } catch (error) {
+                document.querySelector('.badge').textContent =
+                    '● Unavailable';
+            }
+        }
+
+        updateStatus();
+    </script>
+
+</body>
+</html>
